@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Sentimen IndoBERT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-logo">
+                <img src="{{ url_for('static', filename='unsrilogo2.png') }}" 
+                     alt="Logo Universitas Sriwijaya" 
+                     class="logo">
+            </div>
+            <div class="header-content">
+                <h1>Analisis Sentimen Berbasis IndoBERT</h1>
+                <p>Klasifikasi Opini Publik Terhadap Awal Kepemimpinan Presiden Prabowo Subianto</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="description-section">
+                <h2>Tentang Sistem</h2>
+                <p>Website ini menggunakan model IndoBERT yang telah dilatih untuk menganalisis sentimen opini publik terhadap awal kepemimpinan Presiden Prabowo Subianto. Sistem dapat mengklasifikasikan teks ke dalam 2 kategori: Positif atau Negatif.</p>
+            </section>
+
+            <section class="input-section">
+                <div class="tabs">
+                    <button class="tab-button active" onclick="showTab('text')">Input Teks</button>
+                    <button class="tab-button" onclick="showTab('csv')">Upload CSV</button>
+                </div>
+
+                <div id="text-tab" class="tab-content active">
+                    <h3>Masukkan Teks Opini</h3>
+                    <textarea id="text-input" placeholder="Ketik atau tempel opini dalam bahasa Indonesia di sini..." rows="6"></textarea>
+                    <button class="btn-primary" onclick="analyzeText()">Analisis Sentimen</button>
+                    
+                    <div id="text-result" class="result-container" style="display: none;">
+                        <h3>Hasil Analisis</h3>
+                        <div class="result-card">
+                            <div class="result-item">
+                                <span class="label">Teks Asli:</span>
+                                <span id="result-original" class="value"></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Teks Terproses:</span>
+                                <span id="result-processed" class="value"></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Sentimen:</span>
+                                <span id="result-sentiment" class="value sentiment-label"></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Confidence:</span>
+                                <span id="result-confidence" class="value"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="probability-section">
+                            <h4>Distribusi Probabilitas</h4>
+                            <div id="probability-bars"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="csv-tab" class="tab-content">
+                    <h3>Upload File CSV</h3>
+                    <div class="file-upload-area">
+                        <input type="file" id="csv-file" accept=".csv" onchange="handleFileSelect(event)">
+                        <label for="csv-file" class="file-label">
+                            <span id="file-name">Pilih file CSV...</span>
+                        </label>
+                    </div>
+
+                    <div id="column-selection" style="display: none;">
+                        <h4>Pilih Kolom untuk Dianalisis</h4>
+                        <select id="column-select" class="column-select">
+                            <option value="">-- Pilih Kolom --</option>
+                        </select>
+                        <button class="btn-primary" onclick="processCSV()">Proses Data</button>
+                    </div>
+
+                    <div id="csv-result" class="result-container" style="display: none;">
+                        <h3>Hasil Analisis CSV</h3>
+                        
+                        <div class="summary-section">
+                            <h4>Ringkasan Hasil</h4>
+                            <div class="summary-grid">
+                                <div class="summary-item">
+                                    <span class="summary-label">Total Data:</span>
+                                    <span id="summary-total" class="summary-value">0</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="summary-label">Positif:</span>
+                                    <span id="summary-p" class="summary-value">0</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="summary-label">Negatif:</span>
+                                    <span id="summary-neg" class="summary-value">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+                            <table id="results-table">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Teks Asli</th>
+                                        <th>Teks Terproses</th>
+                                        <th>Sentimen</th>
+                                        <th>Confidence</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="results-tbody"></tbody>
+                            </table>
+                        </div>
+
+                        <button class="btn-download" onclick="downloadResults()">
+                            <span>⬇</span> Download Hasil (.csv)
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p>Memproses data...</p>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Analisis Sentimen IndoBERT - Sistem Analisis sentimen Publik Tehadap Prosiden Prabowo Subianto</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
